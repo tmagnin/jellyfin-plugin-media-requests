@@ -23,32 +23,6 @@ Once this project is on GitHub with a release (see "Publishing your own reposito
 3. **Dashboard > Plugins > Catalog**, find **Media Requests** under General, install it, and restart Jellyfin.
 4. Hard-refresh the web page (Ctrl+F5). The **Requests** button appears bottom-right. As an admin, open it and go to **Settings** to add your TMDB key.
 
-## Publishing your own repository
-
-1. Create a **public** GitHub repository and push this project to it.
-2. Replace `your-name` in `build.yaml` and `manifest.json` with your name or GitHub username.
-3. Publish a version. Any of these works, and versions need four numbers:
-   - **On GitHub:** open the **Actions** tab, choose **Release**, click **Run workflow**, and enter a version such as `1.0.0.0`.
-   - **From the command line:** `git tag v1.0.0.0 && git push origin v1.0.0.0`
-   - **From the Releases page:** create a release with a new tag such as `v1.0.0.0`. The workflow attaches the zip to it.
-4. The **Release** workflow builds the plugin, attaches the zip to a GitHub release, and adds the version to `manifest.json` on `main`.
-5. For later versions, use `1.0.1.0`, `1.1.0.0`, and so on. Older versions stay in the manifest.
-
-## Build by hand
-
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). It can be on any machine, not just the Jellyfin server.
-Run this from the folder that contains `Jellyfin.Plugin.MediaRequests.csproj`:
-
-```bash
-dotnet publish -c Release -o out
-```
-
-No SDK installed? With Docker, from the same folder:
-
-```bash
-docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet publish -c Release -o out
-```
-
 ## Install
 
 1. Create a folder named `MediaRequests` inside your Jellyfin `plugins` directory
