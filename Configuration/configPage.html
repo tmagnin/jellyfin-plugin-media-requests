@@ -60,7 +60,69 @@
             var pluginId = 'f3a8c2d1-7b4e-4c19-9d5a-2e6b8a1c0f47';
             var page = document.querySelector('#MediaRequestsConfigPage');
 
+            var TRANSLATIONS = {
+                fr: {
+                    title: 'Demandes de médias',
+                    keyLabel: 'Clé API TMDB ou jeton d\'accès en lecture',
+                    keyDesc: 'Utilisée pour rechercher des films et des séries. Créez une clé gratuite sur themoviedb.org dans Paramètres, puis API. La clé API et le jeton d\'accès en lecture fonctionnent tous les deux. La clé reste sur le serveur.',
+                    langLabel: 'Langue de recherche',
+                    langDesc: 'Langue des titres et des synopsis, par exemple fr-FR, en-US ou ja-JP.',
+                    maxLabel: 'Demandes en attente par utilisateur',
+                    maxDesc: 'Nombre maximal de demandes en attente simultanées par personne. Mettez 0 pour aucune limite.',
+                    adultLabel: 'Inclure les titres pour adultes dans les résultats',
+                    save: 'Enregistrer'
+                }
+            };
+
+            function detectLang() {
+                var candidates = [];
+                if (document.documentElement && document.documentElement.lang) {
+                    candidates.push(document.documentElement.lang);
+                }
+                if (navigator.languages && navigator.languages.length) {
+                    candidates = candidates.concat(navigator.languages);
+                }
+                if (navigator.language) {
+                    candidates.push(navigator.language);
+                }
+                for (var i = 0; i < candidates.length; i++) {
+                    var code = String(candidates[i] || '').toLowerCase();
+                    if (Object.prototype.hasOwnProperty.call(TRANSLATIONS, code)) { return code; }
+                    var base = code.split('-')[0];
+                    if (Object.prototype.hasOwnProperty.call(TRANSLATIONS, base)) { return base; }
+                }
+                return 'en';
+            }
+
+            function setInputLabel(id, text) {
+                var input = page.querySelector(id);
+                if (!input) { return; }
+                input.setAttribute('label', text);
+                var labelEl = input.parentNode && input.parentNode.querySelector('.inputLabel');
+                if (labelEl) { labelEl.textContent = text; }
+            }
+
+            function applyTranslations() {
+                var dict = TRANSLATIONS[detectLang()];
+                if (!dict) { return; }
+                document.title = dict.title;
+                var heading = page.querySelector('.sectionTitle');
+                if (heading) { heading.textContent = dict.title; }
+                setInputLabel('#TmdbApiKey', dict.keyLabel);
+                setInputLabel('#TmdbLanguage', dict.langLabel);
+                setInputLabel('#MaxPendingRequestsPerUser', dict.maxLabel);
+                var descriptions = page.querySelectorAll('.inputContainer .fieldDescription');
+                if (descriptions[0]) { descriptions[0].textContent = dict.keyDesc; }
+                if (descriptions[1]) { descriptions[1].textContent = dict.langDesc; }
+                if (descriptions[2]) { descriptions[2].textContent = dict.maxDesc; }
+                var adultSpan = page.querySelector('.emby-checkbox-label span');
+                if (adultSpan) { adultSpan.textContent = dict.adultLabel; }
+                var saveSpan = page.querySelector('.button-submit span');
+                if (saveSpan) { saveSpan.textContent = dict.save; }
+            }
+
             page.addEventListener('pageshow', function () {
+                applyTranslations();
                 Dashboard.showLoadingMsg();
                 ApiClient.getPluginConfiguration(pluginId).then(function (config) {
                     page.querySelector('#TmdbApiKey').value = config.TmdbApiKey || '';

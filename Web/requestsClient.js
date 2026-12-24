@@ -9,9 +9,200 @@
     if (window.__mediaRequestsClient) { return; }
     window.__mediaRequestsClient = true;
 
-    var FALLBACK_ERROR = 'Something went wrong. Try again.';
+    var FALLBACK_LANG = 'en';
     var HIDDEN_ROUTES = /^#!?\/?(video|login|selectserver|wizard|forgotpassword)/i;
     var STATUS_ORDER = ['Pending', 'Approved', 'Available', 'Declined'];
+
+    var STRINGS = {
+        en: {
+            fabLabel: 'Requests',
+            fabAria: 'Request a movie or show',
+            title: 'Requests',
+            subtitle: 'Can\'t find something in the library? Search for it and request it. An admin will review your request.',
+            close: 'Close',
+            tabFind: 'Find',
+            tabRequests: 'Requests',
+            tabMyRequests: 'My requests',
+            tabSettings: 'Settings',
+            searchPlaceholder: 'Search movies and shows',
+            filterAll: 'All',
+            filterMovies: 'Movies',
+            filterShows: 'Shows',
+            typeMovie: 'Movie',
+            typeShow: 'Show',
+            openInLibrary: 'Open in library',
+            requestedByYou: 'Requested by you',
+            alreadyRequested: 'Already requested',
+            request: 'Request',
+            requesting: 'Requesting…',
+            bannerNeedsKey: 'Search needs a TMDB API key before anyone can use it.',
+            addYourKey: 'Add your key',
+            findIdle: 'Type a title to search movies and shows.',
+            findLoading: 'Searching…',
+            openSettings: 'Open settings',
+            findNoMatches: 'No matches for "{query}". Check the spelling or try another title.',
+            loading: 'Loading…',
+            requestsAll: 'All',
+            statusPending: 'Pending',
+            statusApproved: 'Approved',
+            statusAvailable: 'Available',
+            statusDeclined: 'Declined',
+            emptyAdmin: 'No one has requested anything yet.',
+            emptyUser: 'You haven\'t requested anything yet. Use Find to search for a movie or show.',
+            emptyFiltered: 'Nothing here. Pick another status above.',
+            requestedByOn: 'Requested by {user} on {date}',
+            requestedOn: 'Requested on {date}',
+            reasonLabel: 'Reason: ',
+            noteLabel: 'Note: ',
+            reasonPlaceholder: 'Reason (optional)',
+            reasonAria: 'Reason for declining',
+            approve: 'Approve',
+            decline: 'Decline',
+            cancel: 'Cancel',
+            markAvailable: 'Mark available',
+            reopen: 'Reopen',
+            'delete': 'Delete',
+            cancelRequest: 'Cancel request',
+            confirmDelete: 'Delete this request?',
+            confirmCancel: 'Cancel this request?',
+            toastRequested: 'Requested "{title}". An admin will review it.',
+            toastReopened: 'Request reopened.',
+            toastApproved: 'Marked as approved.',
+            toastAvailable: 'Marked as available.',
+            toastDeclined: 'Marked as declined.',
+            toastDeleted: 'Request deleted.',
+            toastCancelled: 'Request cancelled.',
+            settingsKeyLabel: 'TMDB API key or read access token',
+            settingsKeyHintSaved: 'A key is saved. Leave this blank to keep it, or enter a new one to replace it.',
+            settingsKeyHintEmpty: 'Get a free key at themoviedb.org under Settings, then API. The API key and the API read access token both work. The key stays on your server.',
+            settingsLangLabel: 'Search language',
+            settingsLangPlaceholder: 'en-US',
+            settingsLangHint: 'For example en-US, de-DE, or ja-JP.',
+            settingsMaxLabel: 'Pending requests per user',
+            settingsMaxHint: 'How many unreviewed requests one person can have at once. Use 0 for no limit.',
+            settingsAdultLabel: 'Include adult titles in search results',
+            settingsSaveAndTest: 'Save and test',
+            settingsSaving: 'Saving…',
+            settingsSavedNoKey: 'Saved. Add a TMDB key to turn on search.',
+            settingsSavedTesting: 'Saved. Checking the TMDB connection…',
+            settingsSavedOk: 'Saved. The TMDB connection works.',
+            settingsSavedFailed: 'Saved, but the TMDB check failed: {message}',
+            fallbackError: 'Something went wrong. Try again.'
+        },
+        fr: {
+            fabLabel: 'Demandes',
+            fabAria: 'Demander un film ou une série',
+            title: 'Demandes',
+            subtitle: 'Vous ne trouvez pas un titre dans la bibliothèque ? Recherchez-le et faites une demande. Un administrateur l\'examinera.',
+            close: 'Fermer',
+            tabFind: 'Rechercher',
+            tabRequests: 'Demandes',
+            tabMyRequests: 'Mes demandes',
+            tabSettings: 'Paramètres',
+            searchPlaceholder: 'Rechercher des films et séries',
+            filterAll: 'Tout',
+            filterMovies: 'Films',
+            filterShows: 'Séries',
+            typeMovie: 'Film',
+            typeShow: 'Série',
+            openInLibrary: 'Ouvrir dans la bibliothèque',
+            requestedByYou: 'Demandé par vous',
+            alreadyRequested: 'Déjà demandé',
+            request: 'Demander',
+            requesting: 'Envoi…',
+            bannerNeedsKey: 'La recherche nécessite une clé API TMDB pour fonctionner.',
+            addYourKey: 'Ajouter votre clé',
+            findIdle: 'Saisissez un titre pour rechercher des films et des séries.',
+            findLoading: 'Recherche en cours…',
+            openSettings: 'Ouvrir les paramètres',
+            findNoMatches: 'Aucun résultat pour « {query} ». Vérifiez l\'orthographe ou essayez un autre titre.',
+            loading: 'Chargement…',
+            requestsAll: 'Toutes',
+            statusPending: 'En attente',
+            statusApproved: 'Approuvée',
+            statusAvailable: 'Disponible',
+            statusDeclined: 'Refusée',
+            emptyAdmin: 'Personne n\'a encore fait de demande.',
+            emptyUser: 'Vous n\'avez encore fait aucune demande. Utilisez l\'onglet Rechercher pour trouver un film ou une série.',
+            emptyFiltered: 'Rien ici. Sélectionnez un autre statut ci-dessus.',
+            requestedByOn: 'Demandé par {user} le {date}',
+            requestedOn: 'Demandé le {date}',
+            reasonLabel: 'Motif : ',
+            noteLabel: 'Note : ',
+            reasonPlaceholder: 'Motif (facultatif)',
+            reasonAria: 'Motif du refus',
+            approve: 'Approuver',
+            decline: 'Refuser',
+            cancel: 'Annuler',
+            markAvailable: 'Marquer disponible',
+            reopen: 'Rouvrir',
+            'delete': 'Supprimer',
+            cancelRequest: 'Annuler la demande',
+            confirmDelete: 'Supprimer cette demande ?',
+            confirmCancel: 'Annuler cette demande ?',
+            toastRequested: 'Demande envoyée pour « {title} ». Un administrateur l\'examinera.',
+            toastReopened: 'Demande rouverte.',
+            toastApproved: 'Marquée comme approuvée.',
+            toastAvailable: 'Marquée comme disponible.',
+            toastDeclined: 'Marquée comme refusée.',
+            toastDeleted: 'Demande supprimée.',
+            toastCancelled: 'Demande annulée.',
+            settingsKeyLabel: 'Clé API TMDB ou jeton d\'accès en lecture',
+            settingsKeyHintSaved: 'Une clé est enregistrée. Laissez ce champ vide pour la conserver, ou saisissez-en une nouvelle pour la remplacer.',
+            settingsKeyHintEmpty: 'Obtenez une clé gratuite sur themoviedb.org dans Paramètres > API. La clé API et le jeton d\'accès en lecture fonctionnent tous les deux. La clé reste sur votre serveur.',
+            settingsLangLabel: 'Langue de recherche',
+            settingsLangPlaceholder: 'fr-FR',
+            settingsLangHint: 'Par exemple fr-FR, en-US ou ja-JP.',
+            settingsMaxLabel: 'Demandes en attente par utilisateur',
+            settingsMaxHint: 'Nombre maximal de demandes en attente simultanées par personne. Mettez 0 pour aucune limite.',
+            settingsAdultLabel: 'Inclure les titres pour adultes dans les résultats',
+            settingsSaveAndTest: 'Enregistrer et tester',
+            settingsSaving: 'Enregistrement…',
+            settingsSavedNoKey: 'Enregistré. Ajoutez une clé TMDB pour activer la recherche.',
+            settingsSavedTesting: 'Enregistré. Vérification de la connexion TMDB…',
+            settingsSavedOk: 'Enregistré. La connexion TMDB fonctionne.',
+            settingsSavedFailed: 'Enregistré, mais la vérification TMDB a échoué : {message}',
+            fallbackError: 'Une erreur est survenue. Veuillez réessayer.'
+        }
+    };
+
+    var lang = FALLBACK_LANG;
+
+    function detectLang() {
+        var candidates = [];
+        if (document.documentElement && document.documentElement.lang) {
+            candidates.push(document.documentElement.lang);
+        }
+        if (navigator.languages && navigator.languages.length) {
+            candidates = candidates.concat(navigator.languages);
+        }
+        if (navigator.language) {
+            candidates.push(navigator.language);
+        }
+        for (var i = 0; i < candidates.length; i++) {
+            var code = String(candidates[i] || '').toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(STRINGS, code)) { return code; }
+            var base = code.split('-')[0];
+            if (Object.prototype.hasOwnProperty.call(STRINGS, base)) { return base; }
+        }
+        return FALLBACK_LANG;
+    }
+
+    function t(key, vars) {
+        var dict = STRINGS[lang] || STRINGS[FALLBACK_LANG];
+        var text = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : STRINGS[FALLBACK_LANG][key];
+        if (text === undefined) { return key; }
+        if (vars) {
+            text = text.replace(/\{(\w+)\}/g, function (_, name) {
+                return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : '{' + name + '}';
+            });
+        }
+        return text;
+    }
+
+    function statusLabel(status) {
+        return t('status' + status);
+    }
 
     var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>';
 
@@ -72,43 +263,44 @@
         '@media (prefers-reduced-motion:reduce){.mrx-toast{transition:none}}'
     ].join('\n');
 
-    var TEMPLATE =
-        '<div class="mrx" role="dialog" aria-modal="true" aria-labelledby="mrxTitle" tabindex="-1">' +
-        '<div class="mrx-head"><div><h1 class="mrx-title" id="mrxTitle">Requests</h1>' +
-        '<p class="mrx-sub">Can\'t find something in the library? Search for it and request it. An admin will review your request.</p></div>' +
-        '<button type="button" class="mrx-close" data-action="close" aria-label="Close">&#10005;</button></div>' +
-        '<div class="mrx-tabs" role="tablist">' +
-        '<button type="button" class="mrx-tab is-active" role="tab" aria-selected="true" data-view="find">Find</button>' +
-        '<button type="button" class="mrx-tab" role="tab" aria-selected="false" data-view="requests"><span id="mrxRequestsLabel">My requests</span><span id="mrxBadge" class="mrx-badge" hidden></span></button>' +
-        '<button type="button" class="mrx-tab" role="tab" aria-selected="false" data-view="settings" id="mrxSettingsTab" hidden>Settings</button>' +
-        '</div>' +
-        '<section id="mrxFind">' +
-        '<div id="mrxBanner"></div>' +
-        '<div class="mrx-searchrow">' +
-        '<input id="mrxQuery" class="mrx-input" type="search" autocomplete="off" placeholder="Search movies and shows" aria-label="Search movies and shows">' +
-        '<div class="mrx-chips" id="mrxTypeChips">' +
-        '<button type="button" class="mrx-chip is-active" data-type="all">All</button>' +
-        '<button type="button" class="mrx-chip" data-type="movie">Movies</button>' +
-        '<button type="button" class="mrx-chip" data-type="tv">Shows</button></div></div>' +
-        '<div id="mrxFindBody" aria-live="polite"></div></section>' +
-        '<section id="mrxRequests" hidden><div class="mrx-chips" id="mrxStatusChips"></div><div id="mrxRequestsBody"></div></section>' +
-        '<section id="mrxSettings" hidden>' +
-        '<form class="mrx-form" id="mrxSettingsForm">' +
-        '<div class="mrx-field"><label for="mrxKey">TMDB API key or read access token</label>' +
-        '<input id="mrxKey" class="mrx-input" type="password" autocomplete="off" spellcheck="false">' +
-        '<p class="mrx-hint" id="mrxKeyHint"></p></div>' +
-        '<div class="mrx-field"><label for="mrxLang">Search language</label>' +
-        '<input id="mrxLang" class="mrx-input" type="text" placeholder="en-US">' +
-        '<p class="mrx-hint">For example en-US, de-DE, or ja-JP.</p></div>' +
-        '<div class="mrx-field"><label for="mrxMax">Pending requests per user</label>' +
-        '<input id="mrxMax" class="mrx-input" type="number" min="0" step="1">' +
-        '<p class="mrx-hint">How many unreviewed requests one person can have at once. Use 0 for no limit.</p></div>' +
-        '<label class="mrx-check"><input id="mrxAdult" type="checkbox"><span>Include adult titles in search results</span></label>' +
-        '<div><button type="submit" class="mrx-btn mrx-btn-primary">Save and test</button></div>' +
-        '<p class="mrx-msg" id="mrxSettingsMsg" role="status"></p>' +
-        '</form></section>' +
-        '<div class="mrx-toast" id="mrxToast" role="status" aria-live="polite"></div>' +
-        '</div>';
+    function buildTemplate() {
+        return '<div class="mrx" role="dialog" aria-modal="true" aria-labelledby="mrxTitle" tabindex="-1">' +
+            '<div class="mrx-head"><div><h1 class="mrx-title" id="mrxTitle">' + esc(t('title')) + '</h1>' +
+            '<p class="mrx-sub">' + esc(t('subtitle')) + '</p></div>' +
+            '<button type="button" class="mrx-close" data-action="close" aria-label="' + esc(t('close')) + '">&#10005;</button></div>' +
+            '<div class="mrx-tabs" role="tablist">' +
+            '<button type="button" class="mrx-tab is-active" role="tab" aria-selected="true" data-view="find">' + esc(t('tabFind')) + '</button>' +
+            '<button type="button" class="mrx-tab" role="tab" aria-selected="false" data-view="requests"><span id="mrxRequestsLabel">' + esc(t('tabMyRequests')) + '</span><span id="mrxBadge" class="mrx-badge" hidden></span></button>' +
+            '<button type="button" class="mrx-tab" role="tab" aria-selected="false" data-view="settings" id="mrxSettingsTab" hidden>' + esc(t('tabSettings')) + '</button>' +
+            '</div>' +
+            '<section id="mrxFind">' +
+            '<div id="mrxBanner"></div>' +
+            '<div class="mrx-searchrow">' +
+            '<input id="mrxQuery" class="mrx-input" type="search" autocomplete="off" placeholder="' + esc(t('searchPlaceholder')) + '" aria-label="' + esc(t('searchPlaceholder')) + '">' +
+            '<div class="mrx-chips" id="mrxTypeChips">' +
+            '<button type="button" class="mrx-chip is-active" data-type="all">' + esc(t('filterAll')) + '</button>' +
+            '<button type="button" class="mrx-chip" data-type="movie">' + esc(t('filterMovies')) + '</button>' +
+            '<button type="button" class="mrx-chip" data-type="tv">' + esc(t('filterShows')) + '</button></div></div>' +
+            '<div id="mrxFindBody" aria-live="polite"></div></section>' +
+            '<section id="mrxRequests" hidden><div class="mrx-chips" id="mrxStatusChips"></div><div id="mrxRequestsBody"></div></section>' +
+            '<section id="mrxSettings" hidden>' +
+            '<form class="mrx-form" id="mrxSettingsForm">' +
+            '<div class="mrx-field"><label for="mrxKey">' + esc(t('settingsKeyLabel')) + '</label>' +
+            '<input id="mrxKey" class="mrx-input" type="password" autocomplete="off" spellcheck="false">' +
+            '<p class="mrx-hint" id="mrxKeyHint"></p></div>' +
+            '<div class="mrx-field"><label for="mrxLang">' + esc(t('settingsLangLabel')) + '</label>' +
+            '<input id="mrxLang" class="mrx-input" type="text" placeholder="' + esc(t('settingsLangPlaceholder')) + '">' +
+            '<p class="mrx-hint">' + esc(t('settingsLangHint')) + '</p></div>' +
+            '<div class="mrx-field"><label for="mrxMax">' + esc(t('settingsMaxLabel')) + '</label>' +
+            '<input id="mrxMax" class="mrx-input" type="number" min="0" step="1">' +
+            '<p class="mrx-hint">' + esc(t('settingsMaxHint')) + '</p></div>' +
+            '<label class="mrx-check"><input id="mrxAdult" type="checkbox"><span>' + esc(t('settingsAdultLabel')) + '</span></label>' +
+            '<div><button type="submit" class="mrx-btn mrx-btn-primary">' + esc(t('settingsSaveAndTest')) + '</button></div>' +
+            '<p class="mrx-msg" id="mrxSettingsMsg" role="status"></p>' +
+            '</form></section>' +
+            '<div class="mrx-toast" id="mrxToast" role="status" aria-live="polite"></div>' +
+            '</div>';
+    }
 
     var state = {
         open: false, view: 'find', type: 'all', query: '',
@@ -143,11 +335,11 @@
     function errorText(err) {
         if (err && typeof err.json === 'function') {
             return err.json().then(
-                function (j) { return (j && (j.message || j.detail || j.title)) || FALLBACK_ERROR; },
-                function () { return FALLBACK_ERROR; }
+                function (j) { return (j && (j.message || j.detail || j.title)) || t('fallbackError'); },
+                function () { return t('fallbackError'); }
             );
         }
-        return Promise.resolve(FALLBACK_ERROR);
+        return Promise.resolve(t('fallbackError'));
     }
 
     function toast(message, isError) {
@@ -158,10 +350,10 @@
         toastTimer = setTimeout(function () { el.className = 'mrx-toast'; }, 4000);
     }
 
-    function typeLabel(type) { return type === 'tv' ? 'Show' : 'Movie'; }
+    function typeLabel(type) { return esc(type === 'tv' ? t('typeShow') : t('typeMovie')); }
 
     function statusChip(status, text) {
-        return '<span class="mrx-status mrx-status-' + esc(status) + '">' + esc(text || status) + '</span>';
+        return '<span class="mrx-status mrx-status-' + esc(status) + '">' + esc(text || statusLabel(status)) + '</span>';
     }
 
     function card(m) {
@@ -223,20 +415,20 @@
 
     function findActions(r) {
         if (r.inLibrary) {
-            return '<a class="mrx-btn mrx-btn-primary" data-action="open-item" href="#/details?id=' + esc(r.libraryItemId) + '">Open in library</a>';
+            return '<a class="mrx-btn mrx-btn-primary" data-action="open-item" href="#/details?id=' + esc(r.libraryItemId) + '">' + esc(t('openInLibrary')) + '</a>';
         }
         if (r.requestStatus) {
-            return statusChip(r.requestStatus, r.requestedByMe ? 'Requested by you' : 'Already requested');
+            return statusChip(r.requestStatus, t(r.requestedByMe ? 'requestedByYou' : 'alreadyRequested'));
         }
         return '<button type="button" class="mrx-btn mrx-btn-primary" data-action="request" data-tmdb="' +
-            esc(r.tmdbId) + '" data-type="' + esc(r.mediaType) + '">Request</button>';
+            esc(r.tmdbId) + '" data-type="' + esc(r.mediaType) + '">' + esc(t('request')) + '</button>';
     }
 
     function renderBanner() {
         var el = $('#mrxBanner');
         if (state.isAdmin && state.needsSetup) {
-            el.innerHTML = '<div class="mrx-banner"><span>Search needs a TMDB API key before anyone can use it.</span>' +
-                '<button type="button" class="mrx-btn mrx-btn-primary" data-action="open-settings">Add your key</button></div>';
+            el.innerHTML = '<div class="mrx-banner"><span>' + esc(t('bannerNeedsKey')) + '</span>' +
+                '<button type="button" class="mrx-btn mrx-btn-primary" data-action="open-settings">' + esc(t('addYourKey')) + '</button></div>';
         } else {
             el.innerHTML = '';
         }
@@ -247,14 +439,14 @@
         var body = $('#mrxFindBody');
         var f = state.find;
         if (f.status === 'idle') {
-            body.innerHTML = '<p class="mrx-empty">Type a title to search movies and shows.</p>';
+            body.innerHTML = '<p class="mrx-empty">' + esc(t('findIdle')) + '</p>';
         } else if (f.status === 'loading') {
-            body.innerHTML = '<p class="mrx-empty">Searching…</p>';
+            body.innerHTML = '<p class="mrx-empty">' + esc(t('findLoading')) + '</p>';
         } else if (f.status === 'error') {
             body.innerHTML = '<p class="mrx-error">' + esc(f.message) + '</p>' +
-                (state.isAdmin && f.needsSetup ? '<button type="button" class="mrx-btn mrx-btn-primary" data-action="open-settings">Open settings</button>' : '');
+                (state.isAdmin && f.needsSetup ? '<button type="button" class="mrx-btn mrx-btn-primary" data-action="open-settings">' + esc(t('openSettings')) + '</button>' : '');
         } else if (!f.items.length) {
-            body.innerHTML = '<p class="mrx-empty">No matches for "' + esc(state.query.trim()) + '". Check the spelling or try another title.</p>';
+            body.innerHTML = '<p class="mrx-empty">' + esc(t('findNoMatches', { query: state.query.trim() })) + '</p>';
         } else {
             body.innerHTML = '<div class="mrx-grid">' + f.items.map(function (r) {
                 return card({
@@ -293,7 +485,7 @@
         var tmdbId = parseInt(button.getAttribute('data-tmdb'), 10);
         var mediaType = button.getAttribute('data-type');
         button.disabled = true;
-        button.textContent = 'Requesting…';
+        button.textContent = t('requesting');
 
         api('POST', 'Requests', { tmdbId: tmdbId, mediaType: mediaType }).then(function (created) {
             state.find.items.forEach(function (r) {
@@ -305,13 +497,13 @@
             if (state.requests) { state.requests.unshift(created); }
             renderFind();
             renderTabs();
-            toast('Requested "' + created.title + '". An admin will review it.');
+            toast(t('toastRequested', { title: created.title }));
         }).catch(function (err) {
             errorText(err).then(function (message) {
                 toast(message, true);
                 if (err && err.status === 409) { runSearch(); return; }
                 button.disabled = false;
-                button.textContent = 'Request';
+                button.textContent = t('request');
             });
         });
     }
@@ -322,36 +514,38 @@
         var html = statusChip(r.status);
         var id = esc(r.id);
         if (r.status === 'Available' && r.libraryItemId) {
-            html += '<a class="mrx-btn mrx-btn-primary" data-action="open-item" href="#/details?id=' + esc(r.libraryItemId) + '">Open in library</a>';
+            html += '<a class="mrx-btn mrx-btn-primary" data-action="open-item" href="#/details?id=' + esc(r.libraryItemId) + '">' + esc(t('openInLibrary')) + '</a>';
         }
         if (state.isAdmin) {
             if (state.declining === r.id) {
                 return '<div class="mrx-decline">' +
-                    '<input class="mrx-input" type="text" maxlength="300" data-role="reason" placeholder="Reason (optional)" aria-label="Reason for declining">' +
-                    '<button type="button" class="mrx-btn mrx-btn-danger" data-action="decline-confirm" data-id="' + id + '">Decline</button>' +
-                    '<button type="button" class="mrx-btn" data-action="decline-cancel">Cancel</button></div>';
+                    '<input class="mrx-input" type="text" maxlength="300" data-role="reason" placeholder="' + esc(t('reasonPlaceholder')) + '" aria-label="' + esc(t('reasonAria')) + '">' +
+                    '<button type="button" class="mrx-btn mrx-btn-danger" data-action="decline-confirm" data-id="' + id + '">' + esc(t('decline')) + '</button>' +
+                    '<button type="button" class="mrx-btn" data-action="decline-cancel">' + esc(t('cancel')) + '</button></div>';
             }
             if (r.status === 'Pending') {
-                html += '<button type="button" class="mrx-btn mrx-btn-primary" data-action="status" data-to="Approved" data-id="' + id + '">Approve</button>';
-                html += '<button type="button" class="mrx-btn" data-action="decline" data-id="' + id + '">Decline</button>';
+                html += '<button type="button" class="mrx-btn mrx-btn-primary" data-action="status" data-to="Approved" data-id="' + id + '">' + esc(t('approve')) + '</button>';
+                html += '<button type="button" class="mrx-btn" data-action="decline" data-id="' + id + '">' + esc(t('decline')) + '</button>';
             } else if (r.status === 'Approved') {
-                html += '<button type="button" class="mrx-btn" data-action="status" data-to="Available" data-id="' + id + '">Mark available</button>';
-                html += '<button type="button" class="mrx-btn" data-action="decline" data-id="' + id + '">Decline</button>';
+                html += '<button type="button" class="mrx-btn" data-action="status" data-to="Available" data-id="' + id + '">' + esc(t('markAvailable')) + '</button>';
+                html += '<button type="button" class="mrx-btn" data-action="decline" data-id="' + id + '">' + esc(t('decline')) + '</button>';
             } else if (r.status === 'Declined') {
-                html += '<button type="button" class="mrx-btn" data-action="status" data-to="Pending" data-id="' + id + '">Reopen</button>';
+                html += '<button type="button" class="mrx-btn" data-action="status" data-to="Pending" data-id="' + id + '">' + esc(t('reopen')) + '</button>';
             }
-            html += '<button type="button" class="mrx-btn mrx-btn-danger" data-action="delete" data-id="' + id + '">Delete</button>';
+            html += '<button type="button" class="mrx-btn mrx-btn-danger" data-action="delete" data-id="' + id + '">' + esc(t('delete')) + '</button>';
         } else if (r.status === 'Pending') {
-            html += '<button type="button" class="mrx-btn" data-action="delete" data-id="' + id + '">Cancel request</button>';
+            html += '<button type="button" class="mrx-btn" data-action="delete" data-id="' + id + '">' + esc(t('cancelRequest')) + '</button>';
         }
         return html;
     }
 
     function requestExtra(r) {
         var when = new Date(r.createdUtc).toLocaleDateString();
-        var html = '<p class="mrx-by">' + (state.isAdmin ? 'Requested by ' + esc(r.userName) + ' on ' : 'Requested on ') + esc(when) + '</p>';
+        var html = '<p class="mrx-by">' + esc(state.isAdmin
+            ? t('requestedByOn', { user: r.userName, date: when })
+            : t('requestedOn', { date: when })) + '</p>';
         if (r.adminNote) {
-            html += '<p class="mrx-by">' + (r.status === 'Declined' ? 'Reason: ' : 'Note: ') + esc(r.adminNote) + '</p>';
+            html += '<p class="mrx-by">' + esc(t(r.status === 'Declined' ? 'reasonLabel' : 'noteLabel')) + esc(r.adminNote) + '</p>';
         }
         return html;
     }
@@ -372,7 +566,7 @@
         $('#mrxRequests').hidden = state.view !== 'requests';
         $('#mrxSettings').hidden = state.view !== 'settings';
         $('#mrxSettingsTab').hidden = !state.isAdmin;
-        $('#mrxRequestsLabel').textContent = state.isAdmin ? 'Requests' : 'My requests';
+        $('#mrxRequestsLabel').textContent = t(state.isAdmin ? 'tabRequests' : 'tabMyRequests');
 
         var pending = counts().Pending;
         var badge = $('#mrxBadge');
@@ -388,28 +582,26 @@
             chips.innerHTML = '';
             body.innerHTML = state.loadError
                 ? '<p class="mrx-error">' + esc(state.loadError) + '</p>'
-                : '<p class="mrx-empty">Loading…</p>';
+                : '<p class="mrx-empty">' + esc(t('loading')) + '</p>';
             return;
         }
 
         var c = counts();
-        var filters = [['all', 'All']].concat(STATUS_ORDER.map(function (s) { return [s, s]; }));
+        var filters = [['all', t('requestsAll')]].concat(STATUS_ORDER.map(function (s) { return [s, statusLabel(s)]; }));
         chips.innerHTML = filters.map(function (f) {
             return '<button type="button" class="mrx-chip' + (state.filter === f[0] ? ' is-active' : '') +
-                '" data-status="' + f[0] + '">' + f[1] + ' (' + c[f[0]] + ')</button>';
+                '" data-status="' + f[0] + '">' + esc(f[1]) + ' (' + c[f[0]] + ')</button>';
         }).join('');
 
         var list = state.requests.filter(function (r) { return state.filter === 'all' || r.status === state.filter; });
         if (!list.length) {
             var text;
             if (!state.requests.length) {
-                text = state.isAdmin
-                    ? 'No one has requested anything yet.'
-                    : 'You haven\'t requested anything yet. Use Find to search for a movie or show.';
+                text = t(state.isAdmin ? 'emptyAdmin' : 'emptyUser');
             } else {
-                text = 'Nothing here. Pick another status above.';
+                text = t('emptyFiltered');
             }
-            body.innerHTML = '<p class="mrx-empty">' + text + '</p>';
+            body.innerHTML = '<p class="mrx-empty">' + esc(text) + '</p>';
             return;
         }
 
@@ -449,19 +641,25 @@
             state.declining = null;
             renderTabs();
             renderRequests();
-            toast(status === 'Pending' ? 'Request reopened.' : 'Marked as ' + status.toLowerCase() + '.');
+            var toastKeys = {
+                Pending: 'toastReopened',
+                Approved: 'toastApproved',
+                Available: 'toastAvailable',
+                Declined: 'toastDeclined'
+            };
+            toast(t(toastKeys[status] || 'toastReopened'));
         }).catch(function (err) {
             errorText(err).then(function (message) { toast(message, true); });
         });
     }
 
     function deleteRequest(id) {
-        if (!window.confirm(state.isAdmin ? 'Delete this request?' : 'Cancel this request?')) { return; }
+        if (!window.confirm(t(state.isAdmin ? 'confirmDelete' : 'confirmCancel'))) { return; }
         api('DELETE', 'Requests/' + id).then(function () {
             state.requests = state.requests.filter(function (x) { return x.id !== id; });
             renderTabs();
             renderRequests();
-            toast(state.isAdmin ? 'Request deleted.' : 'Request cancelled.');
+            toast(t(state.isAdmin ? 'toastDeleted' : 'toastCancelled'));
             if (state.find.status === 'done') { runSearch(); }
         }).catch(function (err) {
             errorText(err).then(function (message) { toast(message, true); });
@@ -482,9 +680,7 @@
         $('#mrxLang').value = s.language || 'en-US';
         $('#mrxMax').value = s.maxPendingRequestsPerUser;
         $('#mrxAdult').checked = !!s.includeAdultResults;
-        $('#mrxKeyHint').textContent = s.hasApiKey
-            ? 'A key is saved. Leave this blank to keep it, or enter a new one to replace it.'
-            : 'Get a free key at themoviedb.org under Settings, then API. The API key and the API read access token both work. The key stays on your server.';
+        $('#mrxKeyHint').textContent = t(s.hasApiKey ? 'settingsKeyHintSaved' : 'settingsKeyHintEmpty');
     }
 
     function loadSettings() {
@@ -506,20 +702,20 @@
             maxPendingRequestsPerUser: isNaN(max) || max < 0 ? 0 : max,
             includeAdultResults: $('#mrxAdult').checked
         };
-        setMsg('Saving…');
+        setMsg(t('settingsSaving'));
         api('PUT', 'Settings', body).then(function (s) {
             state.settings = s;
             state.needsSetup = !s.hasApiKey;
             $('#mrxKey').value = '';
             renderSettings();
             renderBanner();
-            if (!s.hasApiKey) { setMsg('Saved. Add a TMDB key to turn on search.'); return; }
-            setMsg('Saved. Checking the TMDB connection…');
+            if (!s.hasApiKey) { setMsg(t('settingsSavedNoKey')); return; }
+            setMsg(t('settingsSavedTesting'));
             return api('POST', 'Settings/Test').then(function () {
-                setMsg('Saved. The TMDB connection works.', 'ok');
+                setMsg(t('settingsSavedOk'), 'ok');
                 if (state.find.status === 'error') { state.find = { status: 'idle', message: '', items: [] }; renderFind(); }
             }).catch(function (err) {
-                return errorText(err).then(function (m) { setMsg('Saved, but the TMDB check failed: ' + m, 'err'); });
+                return errorText(err).then(function (m) { setMsg(t('settingsSavedFailed', { message: m }), 'err'); });
             });
         }).catch(function (err) {
             errorText(err).then(function (m) { setMsg(m, 'err'); });
@@ -572,6 +768,8 @@
     }
 
     function start() {
+        lang = detectLang();
+
         var style = document.createElement('style');
         style.textContent = CSS;
         document.head.appendChild(style);
@@ -580,15 +778,15 @@
         fab.type = 'button';
         fab.className = 'mrx-fab';
         fab.hidden = true;
-        fab.setAttribute('aria-label', 'Request a movie or show');
-        fab.innerHTML = ICON + '<span>Requests</span>';
+        fab.setAttribute('aria-label', t('fabAria'));
+        fab.innerHTML = ICON + '<span>' + esc(t('fabLabel')) + '</span>';
         fab.addEventListener('click', openOverlay);
         document.body.appendChild(fab);
 
         overlay = document.createElement('div');
         overlay.className = 'mrx-overlay';
         overlay.hidden = true;
-        overlay.innerHTML = TEMPLATE;
+        overlay.innerHTML = buildTemplate();
         document.body.appendChild(overlay);
         panel = overlay.querySelector('.mrx');
 
